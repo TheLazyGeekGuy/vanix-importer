@@ -26,5 +26,5 @@ file contents do not make a hosting account anonymous.
 
 Before a public mirror, run the publication tests, review tracked files and
 history, and inspect archive entries. Never copy an operational workspace or its
-Git history wholesale. Use a license expressly selected by the owner; do not
-assume a license for user-supplied libraries.
+Git history wholesale. The owner selected MIT for this utility; do not assume a
+license for user-supplied libraries.

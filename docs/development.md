@@ -32,7 +32,7 @@ Build the package before tests that exercise the generated artifact.
 3. Build the artifacts and inspect their contents and hashes.
 4. Check ordinary source and copied `.pyz` operation outside the checkout.
 5. Record the exact commit/artifact hashes and actual platform coverage externally.
-6. Select a software license before public distribution.
+6. Include the MIT license; keep rights to user-supplied libraries separate.
 
 Real Windows/Linux execution is an open qualification gate. Their path/process
 logic is tested separately from actual operating-system execution. Application

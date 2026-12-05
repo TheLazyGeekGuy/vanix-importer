@@ -15,7 +15,7 @@ class PublicationTests(unittest.TestCase):
         allowed={'.py','.cjs','.md','.txt','.json','.toml','.command','.sh','.cmd'}
         for path in self.tracked():
             with self.subTest(path=str(path)):
-                self.assertTrue(path.suffix in allowed or path.name in {'.gitignore','.gitattributes'})
+                self.assertTrue(path.suffix in allowed or path.name in {'.gitignore','.gitattributes','LICENSE'})
                 self.assertFalse(any(p in {'dist','input','output','converted','backups','__pycache__'} for p in path.parts))
                 self.assertNotIn(path.name,{'current_library.json','importer-state.json','bundle-manifest.json','AGENTS.md','CLAUDE.md','GEMINI.md'})
                 self.assertLess((ROOT/path).stat().st_size,128*1024)

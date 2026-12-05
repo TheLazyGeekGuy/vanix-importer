@@ -1,5 +1,8 @@
 VANIX Importer — portable Python distribution
 
+LICENSE
+MIT License; see LICENSE. User-supplied libraries retain their own rights.
+
 REQUIREMENT
 Python 3.10 or later. No Python packages, Node.js or VANIX installation are
 required for portable conversion/export. Native validation is optional.

@@ -119,7 +119,6 @@ them to a public issue without redacting them. See [privacy](docs/privacy.md).
 
 ## License
 
-A public software license has not yet been selected. No open-source license grant
-is implied by this staging repository. The chosen license must be added before a
-public release. Vendor trademarks and user-supplied libraries retain their own
+The importer is licensed under the [MIT License](LICENSE).
+Vendor trademarks and user-supplied libraries retain their own
 rights; this utility does not grant redistribution rights to presets.

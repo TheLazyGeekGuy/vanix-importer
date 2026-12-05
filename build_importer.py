@@ -26,12 +26,18 @@ with tempfile.TemporaryDirectory(prefix='vanix-importer-') as temporary:
     with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr('__main__.py',launcher)
         for name in MODULES:archive.write(root/name,name)
+        if (root/'LICENSE').exists():archive.write(root/'LICENSE','LICENSE')
     dist=root/'dist';dist.mkdir(exist_ok=True)
     portable=dist/target.name;portable.write_bytes(target.read_bytes())
     distribution=dist/'vanix-importer-portable.zip'
     with zipfile.ZipFile(distribution,'w',compression=zipfile.ZIP_DEFLATED) as archive:
         archive.write(target,target.name)
         for name in MODULES:archive.write(root/name,'src/'+name)
+        for name in ('LICENSE','README.md'):
+            if (root/name).exists():archive.write(root/name,name)
+        for folder in ('docs','examples'):
+            for path in sorted((root/folder).glob('*')):
+                if path.is_file():archive.write(path,path.relative_to(root))
         for path in sorted((root/'distribution').iterdir()):
             info=zipfile.ZipInfo.from_file(path,path.name)
             if path.suffix in {'.sh','.command'}:info.external_attr=0o100755<<16

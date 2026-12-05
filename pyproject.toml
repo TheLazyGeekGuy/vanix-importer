@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Bank-preserving batch conversion and deduplication for VANIX voice libraries"
 requires-python = ">=3.10"
 dependencies = []
+license = {text = "MIT"}
 
 [project.scripts]
 vanix-importer = "import_library:cli"
