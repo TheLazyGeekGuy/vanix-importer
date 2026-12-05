@@ -1,5 +1,15 @@
 # Source-only publication specification
 
+## Explicit whole-bank cleanup
+
+The cleanup command merges only banks with equal multisets of complete conservative
+sound identities, verified by the independent comparator too. Keep one original
+bank name, exact retained preset documents and all retired metadata in the archive
+and catalogue. Remap preset and bank references in preferences. Snapshot guards
+must reject every intervening active-file change. Preserve same-name variants and
+partial bank overlaps. Record collection aliases so future imports do not recreate
+identical retired banks; changed banks must remain variants. No preset data enters Git.
+
 Ship a portable importer with original bank names, native English categories,
 conservative within-bank deduplication and audited installation. Keep conversion
 validity separate from hardware/audio fidelity.

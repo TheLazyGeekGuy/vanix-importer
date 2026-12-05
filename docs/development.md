@@ -19,6 +19,8 @@ Build the package before tests that exercise the generated artifact.
 - `convert_batch.py`, `legacy_formats.py`: input conversion.
 - `organize_presets.py`, `dedup_identity.py`, `dedup_audit.py`: bank-preserving
   organization, conservative identity and independent comparison.
+- `bank_dedup.py`: explicit whole-bank consolidation, independently checked and
+  guarded against live edits, with preset/bank preference remapping.
 - `portable_validation.py`, `validate_native.cjs`: Python-only checks and optional
   installed-vendor validation adapter.
 - `platform_paths.py`, `library_paths.py`: portable data locations and state.

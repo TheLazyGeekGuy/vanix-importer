@@ -7,7 +7,7 @@ MODULES=['import_library.py','convert_batch.py','legacy_formats.py','vanix_impor
          'collection_groups.py','preset_text.py','preset_filenames.py','vanix_categories.py',
          'dedup_identity.py','dedup_audit.py','organize_presets.py','library_paths.py',
          'activate_organized_library.py','repair_preset_text.py','verify_clean_library.py',
-         'validate_native.cjs','platform_paths.py','portable_validation.py']
+         'validate_native.cjs','platform_paths.py','portable_validation.py','bank_dedup.py']
 
 def main():
     root=Path(__file__).parent;target=root/'vanix-importer.pyz'

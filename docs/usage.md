@@ -9,6 +9,7 @@ The packaged `.pyz` accepts exactly the same arguments.
 | `--library PATH` | Destination User Library directory. Omit only when unique existing-library discovery is appropriate. |
 | `--output PATH` | Fresh run directory for staging, reports and exports. Must not overlap sources or destination. |
 | `--config FILE` | JSON settings, with relative paths resolved beside this file. CLI values take precedence. |
+| `--clean-banks` | Consolidate complete identical banks in the target without importing sources; cannot be combined with source arguments. |
 | `--prepare-only` | Convert, deduplicate, audit and validate; do not install. |
 | `--resume RUN_DIRECTORY` | Install a prepared run for its saved destination. |
 | `--validation auto` | Portable validation; also native validation when Node and a bundle are available. Default. |
@@ -73,5 +74,6 @@ files. No automatic archive deletion is performed.
 - `library/catalogue.csv`: a readable index.
 - `library/independent-audit.json`: direct source/representative comparison.
 - `library/validation-gates.json`: validation level and accepted export count.
+- `library/bank-merges.json`: original/retired bank names and reference mappings after cleanup.
 
 Reports are local operational data and can reveal original paths or metadata.

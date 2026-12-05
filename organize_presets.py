@@ -197,13 +197,14 @@ def verify(output):
         p=output/row['output'];doc=json.loads(p.read_bytes())
         assert sha(p.read_bytes())==row['output_sha256']
         key,core,_=compare(doc)
-        scoped=(doc['collection']['id'],key) if summary.get('bank_mode')=='original' else key
+        scoped=(doc['collection']['id'],key) if summary.get('bank_mode') in ('original','merged-original') else key
         assert key==row['key'] and scoped not in seen;seen.add(scoped)
         rep=json.loads(Path(row['representative']).read_bytes());assert doc['sound']==rep['sound']
         for source in row['sources']:
             data=Path(source['path']).read_bytes();assert sha(data)==source['file_sha256']
             original=json.loads(data);assert compare(original)[0]==key;sources+=1
-            if summary.get('bank_mode')=='original':assert original['collection']['id']==doc['collection']['id']
+            if summary.get('bank_mode') in ('original','merged-original'):
+                bank=original['collection']['id'];assert summary.get('bank_alias_map',{}).get(bank,bank)==doc['collection']['id']
     assert len(seen)==summary['unique_presets']
     assert sources+len(summary['invalid_presets_preserved'])==summary['input_presets']
     expected=len(seen)+len(summary['invalid_presets_preserved'])

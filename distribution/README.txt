@@ -55,6 +55,11 @@ Portable validation is our conservative implementation, not vendor certification
 DATA AND SAFETY
 Original bank names remain. Native English categories/tags are preset metadata.
 Deduplication is within original banks; shared sounds remain in each bank.
+To explicitly merge complete identical banks without importing sources:
+  python3 vanix-importer.pyz --clean-banks --library "/path/to/VANIX/User Library"
+One original name remains; retired documents and aliases are archived/catalogued.
+References are remapped. Later imports retain this complete-bank cleanup policy.
+Partial overlaps and changed banks remain variants, regardless of old alias IDs.
 Sources, aliases, warnings, hashes, independent audit and exports are retained.
 Existing notes/compatible identities and favorites/recents are preserved.
 Before install, existing presets/indexes/preferences are archived under a sibling

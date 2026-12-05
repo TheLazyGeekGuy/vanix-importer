@@ -65,8 +65,10 @@ options override configuration values. See [all options and paths](docs/usage.md
 - Native VANIX category identifiers go in `metadata.categories`; their English
   labels go in `metadata.tags`. Classification does not rename banks.
 - Equal sounds are consolidated **within each bank**. A sound shared by different
-  banks remains in each collection. Entire duplicate banks are not automatically
-  merged. Matching bank names alone are not evidence of matching sounds.
+  banks remains in each collection. Use `--clean-banks` to explicitly merge whole
+  banks with equal complete sound inventories. Matching names alone are not evidence
+  of matching sounds. Once enabled by cleanup, later imports also consolidate complete
+  identical banks; changed banks and partial overlaps remain separate.
 - SHA-256 selects comparison buckets; actual canonical bytes must match before
   a merge. Synthesis parameters, patterns, system context, message order and unknown
   fields are retained. A separately implemented comparator checks every group.
@@ -74,6 +76,16 @@ options override configuration values. See [all options and paths](docs/usage.md
 The comparison ignores only explicitly documented descriptive fields and MIDI
 device/voice-location bookkeeping. It does not measure audio similarity.
 See [identity and bank behavior](docs/deduplication.md).
+
+To clean an existing library without importing new sources:
+
+```sh
+python3 import_library.py --clean-banks --library "/path/to/VANIX/User Library"
+```
+
+Cleanup keeps one original bank name and the exact retained preset documents.
+Retired names and metadata remain in the catalogue and backup. Preset and bank
+references in favorites, recents and ordering lists are remapped.
 
 ## Supported inputs and fidelity
 

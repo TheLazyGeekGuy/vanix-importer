@@ -27,14 +27,32 @@ raw-byte parser and direct structural comparison, checks every source against it
 exported representative. These are separate code paths, not an external audit or
 an audio-equivalence test.
 
-## Scope and known limitation
+## Scope and explicit whole-bank cleanup
 
 Deduplication is scoped to the original collection ID. Equal sounds in the same
 bank consolidate; equal sounds across different banks remain separately accessible.
-Whole duplicate banks with distinct original collection IDs are currently kept.
-This preserves memberships and names but can leave duplicate library entries.
-Collection consolidation requires a separate explicit migration with alias and
-preference remapping; it is not implemented by the current import command.
+Whole duplicate banks with distinct original collection IDs remain separate unless
+the user enables cleanup:
+
+```sh
+python3 import_library.py --clean-banks --library "/path/to/VANIX/User Library"
+```
+
+Cleanup compares complete multisets of exported conservative sound identities and
+checks the same equivalence with the independent comparator. One original name is
+kept, preferring descriptive names over numeric labels, then using favorite coverage
+and stable tie-breaking. Names are never changed into category labels. Partial
+overlaps, changed context/order and unknown-setting differences are not merged.
+
+All retired documents remain in the pre-install archive. Their names/metadata and
+bank aliases remain in the generated catalogue and `bank-merges.json`. Retained
+preset documents keep their metadata and sound. Favorites, recents, start-page order
+and bank order are remapped. Every active preset is guarded against intervening
+changes, including copies about to be retired.
+
+Cleanup enables the same complete-bank check on subsequent imports, preventing
+identical full-bank reimports from recreating retired libraries. Historical alias
+IDs alone never authorize merging a changed bank; full contents are compared again.
 
 Different context blocks or their ordering remain conservative variants even if
 the raw voice parameters happen to match. Do not remove such variants based only

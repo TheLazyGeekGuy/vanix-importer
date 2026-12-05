@@ -12,6 +12,16 @@ from library_paths import organized_folder,STATE_FILE,SHARED_STATE
 from dedup_audit import independent_identity
 from platform_paths import vanix_running
 
+def remap_preferences(prefs,preset_aliases,bank_aliases):
+    prefs=copy.deepcopy(prefs);references={**bank_aliases,**preset_aliases}
+    for key in ('favorites','recents','startHereOrder','bankOrder'):
+        if isinstance(prefs.get(key),list):
+            mapped=[references.get(v,v) if isinstance(v,str) else v for v in prefs[key]]
+            prefs[key]=[v for i,v in enumerate(mapped) if v not in mapped[:i]]
+    if isinstance(prefs.get('collections'),list):
+        prefs['collections']=[c for c in prefs['collections'] if not isinstance(c,dict) or c.get('id') not in bank_aliases]
+    return prefs
+
 def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--source',type=Path,default=organized_folder())
@@ -43,10 +53,15 @@ def main(argv=None):
         index[doc['id']]=path.name;banks[doc['id']]=doc['collection']['id']
         for alias in row['sources']:alias_map[alias['id']]=doc['id']
     original_ids={json.loads(path.read_text(encoding='utf-8'))['id'] for path in originals}
+    guards_path=source/'activation-guards.json'
+    guards=json.loads(guards_path.read_bytes()) if guards_path.exists() else None
+    if guards is not None and set(guards)!=original_ids:raise ValueError('Active preset identities changed since preparation')
     if original_ids-set(alias_map):raise ValueError('active presets are missing from the audited source catalogue')
     if len(index)!=audit['independent_groups']:raise ValueError('staged count differs from audit')
     for path in originals:
         current=json.loads(path.read_text(encoding='utf-8'));destination=alias_map[current['id']]
+        if guards is not None and digest(path.read_bytes())!=guards[current['id']]:
+            raise ValueError('Active preset changed since preparation: '+str(path))
         candidate=json.loads((stage/index[destination]).read_text(encoding='utf-8'))
         if independent_identity(current)!=independent_identity(candidate):
             raise ValueError('active sound changed since the audited source snapshot: '+str(path))
@@ -56,10 +71,8 @@ def main(argv=None):
                 if current['metadata'].get(key)!=candidate['metadata'].get(key):
                     raise ValueError('active user metadata changed; rebuild before activation: '+key)
     prefs_path=root/'library-preferences.json';prefs=json.loads(prefs_path.read_text(encoding='utf-8')) if prefs_path.exists() else {}
-    for key in ('favorites','recents','startHereOrder'):
-        if isinstance(prefs.get(key),list):
-            mapped=[alias_map.get(v,v) if isinstance(v,str) else v for v in prefs[key]]
-            prefs[key]=[v for i,v in enumerate(mapped) if v not in mapped[:i]]
+    manifest=json.loads((source/'manifest.json').read_bytes())
+    prefs=remap_preferences(prefs,alias_map,manifest.get('bank_alias_map',{}))
     prefs['revision']=str(uuid.uuid4())
     for name in ('preset-files.json','preset-banks.json','library-preferences.json'):
         if (root/name).exists():shutil.copy2(root/name,archive/name)
@@ -94,6 +107,7 @@ def main(argv=None):
     manifest['source_archive_current']=str(archive/'Presets');manifest['active_copy_installed']=report
     write_json(manifest_path,manifest)
     state={'organized_root':str(source),'source_archive':manifest['source'],'library':str(root),'bank_mode':manifest.get('bank_mode'),
+                           'merge_identical_banks':manifest.get('merge_identical_banks',False),'bank_alias_map':manifest.get('bank_alias_map',{}),
                            'active_presets':len(index),'fingerprint_version':manifest.get('fingerprint_version'),
                            'previous_active_archive':str(archive)}
     write_json(root/'importer-state.json',state)

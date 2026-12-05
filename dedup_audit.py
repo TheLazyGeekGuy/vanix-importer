@@ -58,7 +58,9 @@ def independent_identity(document):
 def audit(output):
     from pathlib import Path
     output=Path(output);groups=0;comparisons=0;seen=set()
-    bank_scoped=json.loads((output/'manifest.json').read_text(encoding='utf-8')).get('bank_mode')=='original'
+    manifest=json.loads((output/'manifest.json').read_text(encoding='utf-8'))
+    bank_scoped=manifest.get('bank_mode') in ('original','merged-original')
+    bank_aliases=manifest.get('bank_alias_map',{})
     with (output/'catalogue.jsonl').open(encoding='utf-8') as stream:
         for line in stream:
             row=json.loads(line);doc=json.loads((output/row['output']).read_text(encoding='utf-8'))
@@ -70,7 +72,8 @@ def audit(output):
                 candidate=json.loads(Path(source['path']).read_text(encoding='utf-8'))
                 if independent_identity(candidate)!=reference:
                     raise ValueError('unsafe merge: '+source['path'])
-                if bank_scoped and candidate['collection']['id']!=doc['collection']['id']:
+                source_bank=candidate['collection']['id']
+                if bank_scoped and bank_aliases.get(source_bank,source_bank)!=doc['collection']['id']:
                     raise ValueError('original bank was lost: '+source['path'])
                 comparisons+=1
             groups+=1
