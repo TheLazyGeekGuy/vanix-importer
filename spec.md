@@ -1,5 +1,17 @@
 # Source-only publication specification
 
+## AN200 scene overlay correction
+
+Apply the AN200 overlay controls to their named AN1x scene fields, using the
+documented zero-based byte addresses rather than a shifted block. VCO balance
+attenuates only VCO2 below center and VCO1 above center; center retains both
+original levels. Ring modulation, unrelated controls and source bytes must not
+change. The linear balance taper remains an explicit approximation, not a
+measured hardware law. Regression coverage must include every mapped field,
+both balance extremes/center/intermediate values and packaged conversion.
+Keep public source, tests, commit messages and release content independent of
+unrelated private projects or internal tracker references.
+
 ## Explicit whole-bank cleanup
 
 The cleanup command merges only banks with equal multisets of complete conservative

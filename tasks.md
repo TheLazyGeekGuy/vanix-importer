@@ -1,5 +1,9 @@
 # Tasks
 
+- [x] Reproduce AN200 overlay destination and balance defects with independent synthetic controls.
+- [x] Correct mapped fields and oscillator-only balance; disclose the approximation.
+- [x] Check the full suite, packaged AN200 conversion and publication boundaries before pushing.
+
 - [x] Implement and test exact whole-bank consolidation and reference remapping.
 - [x] Expose --clean-banks with validation, archive and live-edit guards.
 - [x] Preserve the cleanup policy on later imports without collapsing variants.

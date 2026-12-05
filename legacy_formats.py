@@ -46,14 +46,18 @@ def adapt_scene(source, warnings):
 
 def modify_scene(scene, mod, warnings):
     if len(mod)!=24:raise ValueError('expected 24-byte AN200 scene overlay')
-    # AN200 table 1-10/1-11 -> AN1x scene table 1-3.
-    for source,target,size in [(0,10,2),(2,58,4),(6,46,4),(10,7,1),
-                               (11,16,1),(12,20,1),(13,45,1),(14,51,1),
-                               (15,52,1),(16,53,1),(17,54,2),(20,63,1)]:
+    # AN200 tables 1-10/1-11 -> AN1x scene table 1-4 (hex offsets).
+    for source,target,size in [(0,0x0a,2),(2,0x3a,4),(6,0x2d,4),(10,0x07,1),
+                               (11,0x10,1),(12,0x14,1),(13,0x2c,1),(14,0x32,1),
+                               (15,0x33,1),(16,0x34,1),(17,0x35,2),(20,0x3f,1)]:
         scene[target:target+size]=mod[source:source+size]
     balance=mod[19]
-    if balance<64:scene[43]=round(scene[43]*balance/64)
-    elif balance>64:scene[42]=round(scene[42]*(127-balance)/63)
+    # Left is VCO1 only, right is VCO2 only; ring/noise are independent.
+    # Retain base levels at center. The linear taper has not been measured.
+    if balance<64:scene[0x2a]=round(scene[0x2a]*balance/64)
+    elif balance>64:scene[0x29]=round(scene[0x29]*(127-balance)/63)
+    if balance!=64:
+        warnings.add('AN200 VCO balance approximated with unmeasured linear attenuation')
     if mod[21]!=64 or mod[22] or mod[23]:
         warnings.add('AN200 scene pan/effect send/effect macro unavailable on AN1x')
     return scene
