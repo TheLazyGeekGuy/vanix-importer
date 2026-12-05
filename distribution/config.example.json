@@ -1,0 +1,5 @@
+{
+  "sources": ["./banks"],
+  "library": "./VANIX User Library",
+  "validation": "auto"
+}

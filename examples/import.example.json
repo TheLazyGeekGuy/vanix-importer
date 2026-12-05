@@ -1,0 +1,5 @@
+{
+  "sources": ["./banks", "./more-banks.zip"],
+  "library": "./VANIX User Library",
+  "validation": "auto"
+}
