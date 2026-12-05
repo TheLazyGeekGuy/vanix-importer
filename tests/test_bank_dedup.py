@@ -48,6 +48,10 @@ class BankDedupTests(unittest.TestCase):
         self.assertEqual(result['startHereOrder'],['newbank','new'])
         self.assertEqual(result['collections'],[{'id':'newbank','name':'Original'}])
         self.assertEqual(result['defaultAuthor'],'Untouched')
+        collision=remap_preferences({'favorites':['shared-id'],'bankOrder':['shared-id']},
+                                    {'shared-id':'preset-target'},{'shared-id':'bank-target'})
+        self.assertEqual(collision['favorites'],['preset-target'])
+        self.assertEqual(collision['bankOrder'],['bank-target'])
 
     def test_cleanup_keeps_documents_archives_aliases_and_prevents_reimport(self):
         with tempfile.TemporaryDirectory() as temp,patch('activate_organized_library.vanix_running',return_value=False):

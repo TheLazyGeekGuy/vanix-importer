@@ -16,7 +16,8 @@ def remap_preferences(prefs,preset_aliases,bank_aliases):
     prefs=copy.deepcopy(prefs);references={**bank_aliases,**preset_aliases}
     for key in ('favorites','recents','startHereOrder','bankOrder'):
         if isinstance(prefs.get(key),list):
-            mapped=[references.get(v,v) if isinstance(v,str) else v for v in prefs[key]]
+            mapping=bank_aliases if key=='bankOrder' else references if key=='startHereOrder' else preset_aliases
+            mapped=[mapping.get(v,v) if isinstance(v,str) else v for v in prefs[key]]
             prefs[key]=[v for i,v in enumerate(mapped) if v not in mapped[:i]]
     if isinstance(prefs.get('collections'),list):
         prefs['collections']=[c for c in prefs['collections'] if not isinstance(c,dict) or c.get('id') not in bank_aliases]
